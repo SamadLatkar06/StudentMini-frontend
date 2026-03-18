@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ department }} Labs - Smart Campus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="nav">
+    <div class="nav-brand">Smart Campus</div>
+    <div>
+        <span>Welcome, {{ user }} ({{ role }})</span>
+        <a href="{{ url_for('choose_department') }}">Change Department</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="map-container">
+    <h1 class="map-title">{{ department }} Department Labs</h1>
+    <p class="map-subtitle">Click on a PC to report an issue</p>
+
+    <div class="lab-map single-dept">
+        <div class="lab-column full">
+            <div class="dept-badge {{ 'aiml' if department == 'AIML' else 'aids' }}">{{ department }} Department</div>
+            {% if department == 'AIML' %}
+            <div class="lab-room">
+                <h3>High Performance Lab</h3>
+                <div class="pc-grid">
+                    {% for i in range(1, 7) %}
+                    <div class="pc-box" onclick="openReportModal('AIML', 'High Performance Lab', {{ i }})">PC {{ i }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="lab-room">
+                <h3>CSL</h3>
+                <div class="pc-grid">
+                    {% for i in range(1, 7) %}
+                    <div class="pc-box" onclick="openReportModal('AIML', 'CSL', {{ i }})">PC {{ i }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="lab-room">
+                <h3>AI Data Structure</h3>
+                <div class="pc-grid">
+                    {% for i in range(1, 7) %}
+                    <div class="pc-box" onclick="openReportModal('AIML', 'AI Data Structure', {{ i }})">PC {{ i }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="lab-room">
+                <h3>AI Lab</h3>
+                <div class="pc-grid">
+                    {% for i in range(1, 7) %}
+                    <div class="pc-box" onclick="openReportModal('AIML', 'AI Lab', {{ i }})">PC {{ i }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% else %}
+            <div class="lab-room">
+                <h3>Network Design</h3>
+                <div class="pc-grid">
+                    {% for i in range(1, 7) %}
+                    <div class="pc-box" onclick="openReportModal('AIDS', 'Network Design', {{ i }})">PC {{ i }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="lab-room">
+                <h3>Cyber Physical Lab</h3>
+                <div class="pc-grid">
+                    {% for i in range(1, 7) %}
+                    <div class="pc-box" onclick="openReportModal('AIDS', 'Cyber Physical Lab', {{ i }})">PC {{ i }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="lab-room">
+                <h3>Intelligent System</h3>
+                <div class="pc-grid">
+                    {% for i in range(1, 7) %}
+                    <div class="pc-box" onclick="openReportModal('AIDS', 'Intelligent System', {{ i }})">PC {{ i }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Report Issue Modal -->
+<div id="reportModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeReportModal()">&times;</span>
+        <h2>Report Issue</h2>
+        <p class="modal-location">Location: <strong id="modalLocation"></strong></p>
+        <form action="/submit" method="POST" id="reportForm">
+            <input type="hidden" name="location" id="formLocation">
+            <input type="hidden" name="department" id="formDepartment">
+            <input type="hidden" name="lab_name" id="formLabName">
+            <input type="hidden" name="pc_number" id="formPcNumber">
+            <div class="form-group">
+                <label>Issue Title</label>
+                <input type="text" name="title" placeholder="Brief title of the issue" required>
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea name="description" placeholder="Describe the issue in detail..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select name="category">
+                    <option>Infrastructure</option>
+                    <option>IT</option>
+                    <option>Cleanliness</option>
+                    <option>Safety</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-submit">Submit Issue</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function openReportModal(dept, lab, pc) {
+    var location = dept + ' - ' + lab + ' - PC ' + pc;
+    document.getElementById('modalLocation').textContent = location;
+    document.getElementById('formLocation').value = location;
+    document.getElementById('formDepartment').value = dept;
+    document.getElementById('formLabName').value = lab;
+    document.getElementById('formPcNumber').value = pc;
+    document.getElementById('reportModal').style.display = 'flex';
+}
+
+function closeReportModal() {
+    document.getElementById('reportModal').style.display = 'none';
+}
+
+window.onclick = function(event) {
+    if (event.target.id == 'reportModal') closeReportModal();
+}
+</script>
+
+</body>
+</html>
